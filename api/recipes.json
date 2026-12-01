@@ -12,10 +12,6 @@
       {
         "name": "Rolled oats",
         "measure": "1/2 cup"
-      },
-      {
-        "name": "Milk",
-        "measure": "1/2 cup"
       }
     ],
     "instructions": "Mix in a jar and chill overnight.",
@@ -166,5 +162,51 @@
     ],
     "instructions": "In a large cast iron skillet or saut\u00e9 pan with a lid, heat oil over medium high heat. Add the onion and saut\u00e9 for 2-3 minutes, until softened. Add the peppers and garlic, and saut\u00e9 for an additional 3-5 minutes. Add the tomatoes, cumin, paprika, salt, and chili powder. Mix well and bring the mixture to a simmer. Reduce the heat to medium low and continue to simmer, uncovered, 10-15 minutes until the mixture has thickened to your desired consistency. (Taste the sauce at this point and adjust for salt and spice, as desired.) Using the back of a spoon, make four craters in the mixture, large enough to hold an egg. Crack one egg into each of the craters. Cover the skillet and simmer for 5-7 minutes, until the eggs have set. Serve immediately with crusty bread or pita.",
     "imageUrl": "https://www.themealdb.com/images/media/meals/gpz67p1560458984.jpg"
+  },
+  {
+    "id": 7,
+    "title": "Algerian Kefta (Meatballs)",
+    "description": "",
+    "category": "Beef",
+    "area": "Algerian",
+    "prepTime": 30,
+    "calories": 500,
+    "servings": 2,
+    "ingredients": [
+      {
+        "name": "Ground Beef",
+        "measure": "1 lb"
+      },
+      {
+        "name": "Garlic",
+        "measure": "4 Cloves Crushed"
+      },
+      {
+        "name": "Onion",
+        "measure": "1/2 cup"
+      },
+      {
+        "name": "Salt",
+        "measure": "To taste"
+      },
+      {
+        "name": "Pepper",
+        "measure": "To taste"
+      },
+      {
+        "name": "Plum Tomatoes",
+        "measure": "3"
+      },
+      {
+        "name": "Parsley",
+        "measure": "1 tsp"
+      },
+      {
+        "name": "Water",
+        "measure": "1/2 cup"
+      }
+    ],
+    "instructions": "Combine ground beef with 1/2 of the minced garlic and 1 tablespoon chopped onion in a large bowl. Mix with your hands until fully incorporated. Shape meat mixture into 1 1/2-inch oblong patties; you should have 12 to 14 meatballs.\r\n\r\nHeat a large skillet over medium-high heat. Brown patties in batches in the hot skillet until crispy on both sides and no longer pink in the center, about 10 minutes. Set meatballs aside in a rimmed serving dish.\r\n\r\nReduce heat to medium and stir remaining chopped onion into drippings in the skillet. Season with salt and pepper. Cook, stirring constantly, until onion has softened and turned translucent, about 5 minutes. Stir in remaining garlic and cook for 30 seconds. Stir in Roma tomatoes, dried parsley, and ras el hanout. Pour in water. Cook until tomatoes are soft, about 5 minutes.\r\n\r\nPour tomato sauce over meatballs to serve.",
+    "imageUrl": "https://www.themealdb.com/images/media/meals/8rfd4q1764112993.jpg"
   }
 ]

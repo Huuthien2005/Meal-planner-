@@ -1,5 +1,44 @@
 [
-  {"id": 1, "name": "Client A – Week 47", "startDate": "2026-11-16", "notes": "Higher protein, lower sugar.", "status": "Active"},
-  {"id": 2, "name": "Client B – Week 47", "startDate": "2026-11-16", "notes": "Vegetarian.", "status": "Active"},
-  {"id": 3, "name": "Client A – Week 46", "startDate": "2026-11-09", "notes": "Completed.", "status": "Archived"}
+  {
+    "id": 1,
+    "name": "Client A \u2013 Week 47",
+    "startDate": "2026-11-16",
+    "notes": "Higher protein, lower sugar.",
+    "status": "Active"
+  },
+  {
+    "id": 2,
+    "name": "Client B \u2013 Week 47",
+    "startDate": "2026-11-16",
+    "notes": "Vegetarian.",
+    "status": "Active"
+  },
+  {
+    "id": 3,
+    "name": "Client A \u2013 Week 46",
+    "startDate": "2026-11-09",
+    "notes": "Completed.",
+    "status": "Archived"
+  },
+  {
+    "id": 4,
+    "name": "demo",
+    "startDate": "2026-11-23",
+    "notes": "",
+    "status": "Active"
+  },
+  {
+    "id": 5,
+    "name": "test",
+    "startDate": "2026-11-23",
+    "notes": "",
+    "status": "Active"
+  },
+  {
+    "id": 6,
+    "name": "demo #12",
+    "startDate": "2026-11-23",
+    "notes": "",
+    "status": "Active"
+  }
 ]

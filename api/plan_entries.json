@@ -8,22 +8,6 @@
     "servings": 1
   },
   {
-    "id": 2,
-    "planId": 1,
-    "recipeId": 2,
-    "day": "Monday",
-    "mealType": "Dinner",
-    "servings": 2
-  },
-  {
-    "id": 3,
-    "planId": 1,
-    "recipeId": 2,
-    "day": "Thursday",
-    "mealType": "Dinner",
-    "servings": 2
-  },
-  {
     "id": 4,
     "planId": 1,
     "recipeId": 4,
@@ -40,14 +24,6 @@
     "servings": 1
   },
   {
-    "id": 6,
-    "planId": 2,
-    "recipeId": 3,
-    "day": "Tuesday",
-    "mealType": "Lunch",
-    "servings": 2
-  },
-  {
     "id": 7,
     "planId": 2,
     "recipeId": 1,
@@ -56,26 +32,26 @@
     "servings": 1
   },
   {
-    "id": 8,
+    "id": 10,
     "planId": 3,
-    "recipeId": 1,
+    "recipeId": 6,
+    "day": "Thursday",
+    "mealType": "Breakfast",
+    "servings": 1
+  },
+  {
+    "id": 11,
+    "planId": 2,
+    "recipeId": 3,
     "day": "Monday",
     "mealType": "Breakfast",
     "servings": 1
   },
   {
-    "id": 9,
+    "id": 12,
     "planId": 3,
-    "recipeId": 3,
-    "day": "Tuesday",
-    "mealType": "Breakfast",
-    "servings": 1
-  },
-  {
-    "id": 10,
-    "planId": 3,
-    "recipeId": 6,
-    "day": "Thursday",
+    "recipeId": 2,
+    "day": "Saturday",
     "mealType": "Breakfast",
     "servings": 1
   }

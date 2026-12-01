@@ -1,112 +1,85 @@
-# Frontend (app/)
+# Meal Planner
 
-The Vue 3 website for the Meal Planner. This file explains how the frontend is organised so any team member can find their way around.
+An internal tool for a nutrition coaching service. Coaches build a library of recipes, then assemble weekly meal plans for their clients.
 
-## Commands
-
-Run these inside the `app/` folder.
-
-| Command | What it does |
+| Folder | What it is |
 |---|---|
-| `npm install` | Installs everything listed in `package.json` (first time only) |
-| `npm run dev` | Starts the website at http://localhost:5173 |
-Don't try these 2 for now
-| `npm run build` | Builds the site into a `dist/` folder |
-| `npm run preview` | Serves the built site locally |
+| `api/` | Backend: Python, FastAPI, data saved in JSON files |
+| `Meal-Planner-FE/` | Frontend: Vue 3 + Vue Router, built with Vite ([its own README](Meal-Planner-FE/README.md)) |
 
-Versions: Vue ^3.5.44, Vue Router ^5.5.1, Vite ^8.3.6, @vitejs/plugin-vue ^6.0.10. Developed with Node v24.18.0.
+The two only talk over HTTP: the website at http://localhost:5173 calls the API at http://localhost:8000.
 
-## Folder map
+## Run it
 
+You need two terminals. **Start the backend first.**
+
+**Terminal 1: backend**
 ```
-src/
-├── main.js            starts Vue, plugs in the router, loads style.css
-├── App.vue            navigation bar + <RouterView />, no logic
-├── style.css          global styles: body, buttons, slide-in drawers
-├── constants.js       API address, DAYS, MEAL_TYPES (one place to change them)
-├── router/index.js    the three routes
-├── composables/       reusable logic (useFetch)
-├── views/             pages: one file per route
-└── components/        reusable pieces used inside the views. Componenets for each view is divided further by Folder.
+cd api
+pip install -r requirements.txt
+uvicorn main:app --reload --port 8000
 ```
+Wait for `Application startup complete.` Interactive API docs: http://localhost:8000/docs
 
-| Where does it go? | Folder |
-|---|---|
-| A page with its own URL | `views/` |
-| A reusable piece of the page | `components/` |
-| Logic without HTML, shared by several files | `composables/` |
-| A fixed list or value used in several files | `constants.js` |
-
-## Pages (routes)
-
-| URL | View | Purpose |
-|---|---|---|
-| `/` | `DashboardView.vue` | Summary cards, recent recipes, two extra panels |
-| `/recipes` | `RecipesView.vue` | Recipe list, add and edit form, recipe details and plan usage |
-| `/plans` | `PlansView.vue` | Plan list, add and edit form, weekly grid, entry form |
-
-## Components
-
-Data goes **down** as props. Events go **up** with `emit`. A component never changes the data itself; the view does.
-
-| Component | Props | Emits | Used in |
-|---|---|---|---|
-| `StatCard` | `label`, `value`, `highlight` | none | Dashboard (4 cards) |
-| `RecentRecipes` | `recipes` | none | Dashboard |
-| `BarPanel` | `title`, `items`, `emptyText` | none | Dashboard (twice) |
-| `RecipeForm` | `recipe` (`null` = adding) | `save`, `close` | Recipes, left drawer |
-| `RecipeDetail` | `recipe`, `entries`, `plans`, `error` | `close`, `edit`, `add-entry`, `remove-entry` | Recipes, right drawer |
-| `PlanForm` | `plan` (`null` = adding) | `save`, `close` | Plans, left drawer |
-| `EntryForm` | `entry` (`null` = adding), `recipes`, `initialDay`, `initialMeal`, `error` | `save`, `close` | Plans, right drawer |
-| `WeekGrid` | `entries` | `add`, `edit`, `remove` | Plans |
-| `StatusBadge` | `status` | none | Plans |
-
-## The slide-in drawers
-
-The add and edit forms slide in over half of the screen. It is only CSS classes (in `style.css`), and Vue adds or removes the word `open`.
-
-| Class | Effect |
-|---|---|
-| `.drawer` | A panel parked off-screen on the left |
-| `.drawer.open` | Slides it into view (50% of the screen, at least 440px wide) |
-| `.drawer.from-right` | Same panel, but from the right side |
-| `.slide-page.pushed-left` / `.pushed-right` | Moves the page aside so the list stays visible |
-
-In a view:
-
-```vue
-<div class="drawer" :class="{ open: showForm }">
-  <RecipeForm :key="formKey" :recipe="editing" @save="saveRecipe" @close="closeForm" />
-</div>
+**Terminal 2: frontend**
 ```
+cd Meal-Planner-FE
+npm install
+npm run dev
+```
+Open http://localhost:5173.
 
-- Only one drawer is open at a time.
-- A drawer stays open until Save, Cancel or Close is pressed.
-- `formKey` goes up every time a form opens, so Vue builds a fresh form and clears old text.
-- Editing works on a copy of the item, so nothing changes until Save.
-
-## Conventions
-
-- Every `.vue` file is ordered `<template>`, then `<script setup>`, then `<style scoped>`.
-- Plain CSS only. Styles are scoped per component; only things shared by many files (buttons, drawers) are in `style.css`.
-- Forms use `reactive`, and number inputs use `v-model.number`.
-- Every `v-for` has a unique `:key`.
-- Every fetch has a loading state and an error state (`v-if` / `v-else-if` / `v-else` in the template).
-- The API address is set once, in `constants.js`.
-
-## Data used by the views
-
-| View | Fetches |
-|---|---|
-| Dashboard | `GET /stats` |
-| Recipes | `GET /recipes`, `GET /plans`, `GET /entries`, TheMealDB (categories, meals, details) |
-| Plans | `GET /plans`, `GET /recipes`, `GET /entries` |
+`pip install` and `npm install` are only needed the first time.
 
 ## Backend (api/)
 
-```
-cd api
-pip install fastapi "uvicorn[standard]"
-uvicorn main:app --reload --port 8000
-```
-Runs at http://localhost:8000 (docs at /docs). Start it before `npm run dev`.
+| File | Job |
+|---|---|
+| `main.py` | The routes. Checks the rules and returns HTTP errors. Never opens a file. |
+| `data.py` | **All** file access: load, save, next id, cascade deletes, duplicate check. |
+| `models.py` | Pydantic models. Invalid values are rejected with 422 automatically. |
+| `recipes.json`, `plans.json`, `plan_entries.json` | The data. Survives a server restart. |
+| `requirements.txt` | Python packages to install. |
+
+### Routes
+
+| Method | URL | Does | Errors |
+|---|---|---|---|
+| GET | `/recipes` | all recipes | |
+| GET | `/recipes/{id}` | one recipe | 404 |
+| POST | `/recipes` | create (201) | 422 |
+| PUT | `/recipes/{id}` | update | 404, 422 |
+| DELETE | `/recipes/{id}` | delete + its entries (204) | 404 |
+| GET | `/recipes/{id}/entries` | entries using this recipe | 404 |
+| GET | `/plans` | all plans | |
+| GET | `/plans/{id}` | one plan | 404 |
+| POST | `/plans` | create (201) | 422 |
+| PUT | `/plans/{id}` | update | 404, 422 |
+| DELETE | `/plans/{id}` | delete + its entries (204) | 404 |
+| GET | `/plans/{id}/entries` | entries in this plan | 404 |
+| GET | `/entries` | all entries | |
+| POST | `/entries` | create (201) | 404, 409, 422 |
+| PUT | `/entries/{id}` | change day, meal slot, servings | 404, 409, 422 |
+| DELETE | `/entries/{id}` | remove (204) | 404 |
+| GET | `/stats` | everything the Dashboard needs | |
+
+`/stats` returns `totalRecipes`, `totalPlans`, `totalEntries`, `activePlans`, `recentRecipes` (last 5 added), `mostUsed` (top 5 recipes by number of entries) and `categoryBreakdown`.
+
+### The rules, and where they are enforced
+
+| Rule | Where |
+|---|---|
+| **Referential integrity:** an entry's plan and recipe must exist | `create_entry` / `update_entry` in `main.py` → 404 |
+| **No duplicates:** same recipe + plan + day + meal slot | `data.is_duplicate` → 409 |
+| **Cascade delete:** deleting a recipe or plan removes its entries | `data.delete_recipe` / `data.delete_plan` |
+| **Valid values:** day, mealType and status from fixed lists; servings ≥ 1 | `Literal[...]` and `Field(ge=1)` in `models.py` → 422 |
+
+JSON files don't enforce relationships, so our code is the database engine. These rules live on the server, not only in the Vue forms.
+
+## Why plan entries are their own file (many-to-many)
+
+A recipe can appear in many plans, and a plan contains many recipes, so neither side can own the link. Each **entry** is the link, and it carries its own data: which day, which meal slot, how many servings.
+
+That is why:
+- the same recipe can be in one plan more than once (Monday lunch and Thursday dinner), but not twice in the same day and slot;
+- an entry can be **edited** (moved to another day or slot, or given new servings), not only added or removed.

@@ -80,49 +80,6 @@
     import RecipeForm from '../components/Recipe/RecipeForm.vue'
     import RecipeDetail from '../components/Recipe/RecipeDetail.vue'
 
-    // // ── PLACEHOLDER DATA (later: fetched from the API) ───────
-    // const recipes = ref([
-    // {
-    //     id: 1, title: 'Spicy Arrabiata Penne', description: 'Quick tomato and chilli pasta.',
-    //     category: 'Vegetarian', area: 'Italian', prepTime: 25, calories: 520, servings: 2,
-    //     ingredients: [{ name: 'Penne rigate', measure: '1 pound' }, { name: 'Garlic', measure: '3 cloves' }],
-    //     instructions: 'Boil the pasta. Fry garlic and chilli, add tomatoes, toss together.', imageUrl: '',
-    // },
-    // {
-    //     id: 2, title: 'Grilled Salmon with Greens', description: 'High-protein dinner.',
-    //     category: 'Seafood', area: 'British', prepTime: 20, calories: 430, servings: 2,
-    //     ingredients: [{ name: 'Salmon fillets', measure: '2' }, { name: 'Spinach', measure: '200g' }],
-    //     instructions: 'Grill the salmon 4 minutes per side. Wilt the spinach.', imageUrl: '',
-    // },
-    // {
-    //     id: 3, title: 'Overnight Oats', description: 'Make-ahead breakfast.',
-    //     category: 'Breakfast', area: 'American', prepTime: 5, calories: 340, servings: 1,
-    //     ingredients: [{ name: 'Rolled oats', measure: '1/2 cup' }, { name: 'Milk', measure: '1/2 cup' }],
-    //     instructions: 'Mix in a jar and chill overnight.', imageUrl: '',
-    // },
-    // ])
-
-    // // The plans (later: GET /plans). Used for the "Add to a plan" dropdown.
-    // const plans = ref([
-    // { id: 1, name: 'Client A – Week 47' },
-    // { id: 2, name: 'Client B – Week 47' },
-    // { id: 3, name: 'Client A – Week 46' },
-    // ])
-
-    // // The entries = the link between recipes and plans (later: GET /entries).
-    // // One entry = one recipe, in one plan, on one day, in one meal slot.
-    // const entries = ref([
-    // { id: 1, planId: 1, recipeId: 3, day: 'Monday',    mealType: 'Breakfast', servings: 1 },
-    // { id: 2, planId: 1, recipeId: 2, day: 'Monday',    mealType: 'Dinner',    servings: 2 },
-    // { id: 3, planId: 1, recipeId: 2, day: 'Thursday',  mealType: 'Dinner',    servings: 2 },
-    // { id: 4, planId: 2, recipeId: 1, day: 'Tuesday',   mealType: 'Lunch',     servings: 2 },
-    // { id: 5, planId: 3, recipeId: 3, day: 'Monday',    mealType: 'Breakfast', servings: 1 },
-    // { id: 6, planId: 2, recipeId: 3, day: 'Tuesday',   mealType: 'Breakfast', servings: 1 },
-    // ])
-
-    // const loading = ref(false)
-    // const error   = ref(null)
-
         // ── DATA from the API ────────────────────────────────────
     // Start empty; loadAll() fills them from the server.
     const recipes = ref([])
